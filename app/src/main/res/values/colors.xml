@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== PALETTE PRINCIPALE FocusGuard ===== -->
+    <color name="primary">#00BFA5</color>
+    <color name="primary_dark">#00897B</color>
+    <color name="primary_light">#B2DFDB</color>
+    <color name="primary_surface">#E0F2F1</color>
+
+    <!-- Fond sombre (bleu nuit) -->
+    <color name="secondary">#0F172A</color>
+    <color name="secondary_light">#1E293B</color>
+    <color name="secondary_medium">#334155</color>
+
+    <!-- Surfaces et fonds -->
+    <color name="background">#F0F4F8</color>
+    <color name="card_background">#FFFFFF</color>
+    <color name="card_surface">#F8FAFC</color>
+    <color name="divider">#E2E8F0</color>
+    <color name="input_background">#F1F5F9</color>
+    <color name="input_stroke">#CBD5E1</color>
+
+    <!-- Texte -->
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#475569</color>
+    <color name="text_hint">#94A3B8</color>
+    <color name="text_muted">#94A3B8</color>
+    <color name="text_white">#FFFFFF</color>
+    <color name="text_on_primary">#FFFFFF</color>
+
+    <!-- Accents et statuts -->
+    <color name="accent_orange">#F59E0B</color>
+    <color name="accent_orange_light">#FEF3C7</color>
+    <color name="accent_red">#EF4444</color>
+    <color name="accent_red_light">#FEE2E2</color>
+    <color name="accent_blue">#3B82F6</color>
+    <color name="accent_blue_light">#DBEAFE</color>
+    <color name="accent_purple">#8B5CF6</color>
+    <color name="accent_purple_light">#EDE9FE</color>
+
+    <!-- Cercles d'icônes -->
+    <color name="circle_teal">#1A00BFA5</color>
+    <color name="circle_orange">#1AF59E0B</color>
+    <color name="circle_blue">#1A3B82F6</color>
+    <color name="circle_red">#1AEF4444</color>
+    <color name="circle_purple">#1A8B5CF6</color>
+
+    <!-- Progress bar -->
+    <color name="progress_bg">#E2E8F0</color>
+    <color name="progress_fill">#00BFA5</color>
+
+    <!-- Compat -->
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+</resources>

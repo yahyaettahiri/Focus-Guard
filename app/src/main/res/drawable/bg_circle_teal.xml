@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cercle de fond pour les icônes — couleur teal -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="@color/circle_teal" />
+    <size android:width="@dimen/icon_circle_size" android:height="@dimen/icon_circle_size" />
+</shape>

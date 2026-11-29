@@ -1,0 +1,81 @@
+<resources>
+    <!-- Nom de l'application -->
+    <string name="app_name">FocusGuard</string>
+
+    <!-- ===== Écran Login (Membre 1) ===== -->
+    <string name="login_title">FocusGuard</string>
+    <string name="login_subtitle">Reprenez le contrôle de votre temps d\'écran</string>
+    <string name="hint_username">Nom d\'utilisateur</string>
+    <string name="hint_password">Mot de passe</string>
+    <string name="btn_login">Se connecter</string>
+    <string name="error_empty_username">Veuillez saisir votre nom d\'utilisateur</string>
+    <string name="error_empty_password">Veuillez saisir votre mot de passe</string>
+    <string name="error_invalid_credentials">Identifiant ou mot de passe incorrect</string>
+    <string name="login_welcome_back">Connexion réussie ! Bienvenue 🎉</string>
+    <string name="login_hint_accounts">Comptes de test : admin / admin123</string>
+
+    <!-- ===== Écran Dashboard (Membre 2) ===== -->
+    <string name="dashboard_title">Tableau de bord</string>
+    <string name="greeting_user">Bonjour, %1$s 👋</string>
+    <string name="dashboard_subtitle">Votre équilibre numérique d\'aujourd\'hui</string>
+    <string name="card_today_screentime">Temps d\'écran aujourd\'hui</string>
+    <string name="today_screentime_value">3h 42min</string>
+    <string name="today_goal_label">Objectif quotidien : 4h 00min</string>
+    <string name="today_goal_percent">92%%</string>
+    <string name="top_apps_title">🏆  Top applications</string>
+    <string name="top_app_1">Instagram</string>
+    <string name="top_app_1_time">1h 25min</string>
+    <string name="top_app_2">TikTok</string>
+    <string name="top_app_2_time">1h 10min</string>
+    <string name="top_app_3">YouTube</string>
+    <string name="top_app_3_time">45min</string>
+    <string name="btn_view_apps">Voir toutes les applications</string>
+    <string name="menu_logout">Déconnexion</string>
+    <string name="dialog_logout_title">Déconnexion</string>
+    <string name="dialog_logout_message">Êtes-vous sûr de vouloir vous déconnecter de FocusGuard ?</string>
+    <string name="dialog_yes">Oui, quitter</string>
+    <string name="dialog_no">Annuler</string>
+    <string name="stat_daily_avg">Moyenne jour.</string>
+    <string name="stat_daily_avg_value">4h 15min</string>
+    <string name="stat_pickups">Déverrouillages</string>
+    <string name="stat_pickups_value">67 fois</string>
+    <string name="stat_longest">Plus longue session</string>
+    <string name="stat_longest_value">52 min</string>
+
+    <!-- ===== Écran Suivi Apps (Membre 3) ===== -->
+    <string name="app_usage_title">Détail des applications</string>
+    <string name="filter_category_label">Filtrer par catégorie</string>
+    <string name="hint_select_app">Touchez une application pour définir sa limite</string>
+    <string name="category_all">Toutes les catégories</string>
+    <string name="category_social">Réseaux sociaux</string>
+    <string name="category_games">Jeux</string>
+    <string name="category_productivity">Productivité</string>
+    <string name="total_apps_count">%1$d application(s) affichée(s)</string>
+
+    <!-- ===== Écran Limites (Membre 4) ===== -->
+    <string name="set_limit_title">Définir une limite</string>
+    <string name="target_app_label">Application ciblée</string>
+    <string name="target_app_usage">Utilisé aujourd\'hui : %1$d min</string>
+    <string name="section_limit_duration">⏱  Limite quotidienne</string>
+    <string name="limit_duration_text">%1$d minutes / jour</string>
+    <string name="section_blocking_mode">🛡  Mode de restriction</string>
+    <string name="mode_soft">Souple — Avertissement simple</string>
+    <string name="mode_strict">Strict — Verrouillage immédiat</string>
+    <string name="chk_notifications">Activer les notifications d\'alerte</string>
+    <string name="section_schedule">🕐  Plage de blocage automatique</string>
+    <string name="btn_start_time">Heure de début</string>
+    <string name="btn_end_time">Heure de fin</string>
+    <string name="time_start_default">Début : 22:00</string>
+    <string name="time_end_default">Fin : 07:00</string>
+    <string name="btn_save_limit">Enregistrer la limite</string>
+    <string name="dialog_save_title">Confirmer la limite</string>
+    <string name="dialog_save_message">Appliquer une limite de %1$d minutes/jour pour %2$s ?\n\nCette restriction prendra effet immédiatement.</string>
+    <string name="toast_limit_saved">✅ Limite enregistrée pour %1$s !</string>
+    <string name="dialog_confirm">Confirmer</string>
+
+    <!-- Permissions et Système Réel (Temps d'écran et blocage) -->
+    <string name="accessibility_description">Permet à FocusGuard de surveiller et bloquer l\'accès aux applications dont la limite de temps est dépassée.</string>
+    <string name="btn_enable_permissions">Activer la liaison réelle Android</string>
+    <string name="prompt_real_stats_title">Accès au vrai temps d\'écran</string>
+    <string name="prompt_real_stats_desc">Pour lire les vraies minutes d\'utilisation et activer le blocage réel de YouTube, activez l\'autorisation système.</string>
+</resources>

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Écran de verrouillage / Dialogue immersif de blocage strict -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/card_background"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <!-- Icône cadenas rouge dans un cercle d'alerte -->
+    <FrameLayout
+        android:layout_width="88dp"
+        android:layout_height="88dp"
+        android:background="@drawable/bg_circle_red">
+
+        <ImageView
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_lock_red"
+            android:contentDescription="Bloqué" />
+    </FrameLayout>
+
+    <!-- Titre d'alerte rouge -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="APPLICATION BLOQUÉE 🔒"
+        android:textColor="@color/accent_red"
+        android:textSize="18sp"
+        android:fontFamily="sans-serif-black"
+        android:textStyle="bold" />
+
+    <!-- Nom de l'app bloquée -->
+    <TextView
+        android:id="@+id/tvBlockedAppName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="YouTube"
+        android:textColor="@color/text_primary"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+
+    <!-- Message explicatif -->
+    <TextView
+        android:id="@+id/tvBlockedMessage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:lineSpacingExtra="3dp"
+        android:text="Vous avez dépassé votre limite quotidienne de 30 min (45 min consommées aujourd'hui). L'accès est verrouillé jusqu'à demain 07:00."
+        android:textColor="@color/text_secondary"
+        android:textSize="14sp" />
+
+    <!-- Encadré comparatif -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_badge_red"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/tvBlockedStats"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Consommé : 45 min  •  Limite : 30 min"
+            android:textColor="@color/accent_red"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Bouton pour tester le lancement réel (qui sera bloqué !) -->
+    <Button
+        android:id="@+id/btnTryLaunch"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/button_height"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/bg_button_secondary"
+        android:text="Tenter d'ouvrir l'application"
+        android:textAllCaps="false"
+        android:textColor="@color/text_white"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <!-- Bouton Modifier la limite -->
+    <Button
+        android:id="@+id/btnChangeLimit"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/button_height"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_button_outline"
+        android:text="Ajuster la limite"
+        android:textAllCaps="false"
+        android:textColor="@color/primary"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <!-- Bouton Fermer -->
+    <Button
+        android:id="@+id/btnCloseDialog"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="6dp"
+        android:background="?android:attr/selectableItemBackground"
+        android:text="Compris, je fais une pause"
+        android:textAllCaps="false"
+        android:textColor="@color/text_hint"
+        android:textSize="13sp" />
+
+</LinearLayout>

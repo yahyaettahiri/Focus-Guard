@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Permissions pour la lecture du vrai temps d'écran système -->
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+
+    <!-- Permission pour afficher par-dessus les autres applications -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_focus_logo"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/ic_focus_logo"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.FocusGuard"
+        tools:targetApi="31">
+
+        <!-- Activité 1 : Écran de connexion (lanceur) -->
+        <activity
+            android:name=".LoginActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Activité 2 : Tableau de bord principal -->
+        <activity android:name=".MainActivity" android:exported="false" />
+
+        <!-- Activité 3 : Suivi du temps par application -->
+        <activity android:name=".AppUsageActivity" android:exported="false" />
+
+        <!-- Activité 4 : Configuration des limites -->
+        <activity android:name=".SetLimitActivity" android:exported="false" />
+
+        <!-- VRAI ÉCRAN DE VERROUILLAGE SYSTÈME (Plein écran) -->
+        <activity
+            android:name=".LockActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:theme="@style/Theme.FocusGuard" />
+
+        <!-- SERVICE SYSTÈME DE BLOCAGE RÉEL EN ARRIÈRE-PLAN -->
+        <service
+            android:name=".AppBlockerService"
+            android:exported="true"
+            android:label="FocusGuard Blocker Service"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+    </application>
+
+</manifest>
