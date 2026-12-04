@@ -13,7 +13,6 @@ import android.util.Log;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.RadioButton;
-import android.widget.RadioGroup;
 import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -24,64 +23,53 @@ import androidx.appcompat.widget.Toolbar;
 
 import java.util.Locale;
 
-/**
- * ============================================================
- * ACTIVITÉ 4 : SetLimitActivity (Membre 4)
- * ============================================================
- * Configuration des limites réelles avec répercussion sur le système Android.
- * ============================================================
- */
 public class SetLimitActivity extends AppCompatActivity {
 
     private static final String TAG = "SetLimitActivity";
 
-    private TextView tvAppName, tvAppUsage, tvLimitValue, tvTargetInitial;
+    // Composants graphiques
+    private TextView tvAppName, tvAppUsage, tvLimitValue, tvTargetInitial, tvStartTime, tvEndTime;
     private SeekBar seekBarLimit;
-    private RadioGroup radioGroupMode;
     private RadioButton radioStrict;
     private CheckBox chkNotifications;
-    private Button btnStartTime, btnEndTime, btnSaveLimit;
-    private TextView tvStartTime, tvEndTime;
 
+    // Données de l'application sélectionnée
     private String appName = "";
     private String packageName = "";
     private int appUsageTime = 0;
-    private int limiteEnMinutes = 5; // Permet de tester facilement dès 1 minute
+    private int limiteEnMinutes = 5;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_set_limit);
 
+        // 1. Toolbar avec bouton retour
         Toolbar toolbar = findViewById(R.id.toolbarLimit);
         setSupportActionBar(toolbar);
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        }
+        if (getSupportActionBar() != null) getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         toolbar.setNavigationOnClickListener(v -> finish());
 
+        // 2. Liaison des vues XML -> Java
         tvTargetInitial = findViewById(R.id.tvTargetInitial);
         tvAppName = findViewById(R.id.tvAppName);
         tvAppUsage = findViewById(R.id.tvAppUsage);
         tvLimitValue = findViewById(R.id.tvLimitValue);
         seekBarLimit = findViewById(R.id.seekBarLimit);
-        radioGroupMode = findViewById(R.id.radioGroupMode);
         radioStrict = findViewById(R.id.radioStrict);
         chkNotifications = findViewById(R.id.chkNotifications);
-        btnStartTime = findViewById(R.id.btnStartTime);
-        btnEndTime = findViewById(R.id.btnEndTime);
         tvStartTime = findViewById(R.id.tvStartTime);
         tvEndTime = findViewById(R.id.tvEndTime);
-        btnSaveLimit = findViewById(R.id.btnSaveLimit);
+        Button btnStartTime = findViewById(R.id.btnStartTime);
+        Button btnEndTime = findViewById(R.id.btnEndTime);
+        Button btnSaveLimit = findViewById(R.id.btnSaveLimit);
 
-        // Données reçues via Intent
+        // 3. Récupération des données envoyées par AppUsageActivity
         appName = getIntent().getStringExtra("appName");
         packageName = getIntent().getStringExtra("packageName");
         appUsageTime = getIntent().getIntExtra("appUsageTime", 0);
         int currentLimit = getIntent().getIntExtra("currentLimit", 0);
-        if (currentLimit > 0) {
-            limiteEnMinutes = currentLimit;
-        }
+        if (currentLimit > 0) limiteEnMinutes = currentLimit;
 
         if (appName != null && !appName.isEmpty()) {
             tvAppName.setText(appName);
@@ -89,100 +77,78 @@ public class SetLimitActivity extends AppCompatActivity {
         }
         tvAppUsage.setText(getString(R.string.target_app_usage, appUsageTime));
 
+        // 4. Initialisation et écoute du SeekBar (1 à 180 minutes)
         seekBarLimit.setProgress(limiteEnMinutes);
-        mettreAJourTexteLimite(limiteEnMinutes);
-
-        configurerSeekBar();
-        configurerHeures();
-        btnSaveLimit.setOnClickListener(v -> confirmerEnregistrement());
-    }
-
-    private void mettreAJourTexteLimite(int minutes) {
-        limiteEnMinutes = minutes;
-        tvLimitValue.setText(getString(R.string.limit_duration_text, minutes));
-    }
-
-    private void configurerSeekBar() {
+        tvLimitValue.setText(getString(R.string.limit_duration_text, limiteEnMinutes));
         seekBarLimit.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                // Minimum 1 minute pour faciliter les tests
-                int valeur = Math.max(progress, 1);
-                mettreAJourTexteLimite(valeur);
+                limiteEnMinutes = Math.max(progress, 1);
+                tvLimitValue.setText(getString(R.string.limit_duration_text, limiteEnMinutes));
             }
-
-            @Override
-            public void onStartTrackingTouch(SeekBar seekBar) {}
-
-            @Override
-            public void onStopTrackingTouch(SeekBar seekBar) {}
+            @Override public void onStartTrackingTouch(SeekBar seekBar) {}
+            @Override public void onStopTrackingTouch(SeekBar seekBar) {}
         });
+
+        // 5. Boutons TimePickerDialog (heure de début et de fin)
+        btnStartTime.setOnClickListener(v -> ouvrirTimePicker(tvStartTime, "Début", 22));
+        btnEndTime.setOnClickListener(v -> ouvrirTimePicker(tvEndTime, "Fin", 7));
+
+        // 6. Bouton Enregistrer -> AlertDialog de confirmation
+        btnSaveLimit.setOnClickListener(v -> confirmerEnregistrement());
     }
 
-    private void configurerHeures() {
-        btnStartTime.setOnClickListener(v -> {
-            TimePickerDialog dialog = new TimePickerDialog(this, (view, hourOfDay, minute) -> {
-                String texte = String.format(Locale.getDefault(), "Début : %02d:%02d", hourOfDay, minute);
-                tvStartTime.setText(texte);
-            }, 22, 0, true);
-            dialog.show();
-        });
-
-        btnEndTime.setOnClickListener(v -> {
-            TimePickerDialog dialog = new TimePickerDialog(this, (view, hourOfDay, minute) -> {
-                String texte = String.format(Locale.getDefault(), "Fin : %02d:%02d", hourOfDay, minute);
-                tvEndTime.setText(texte);
-            }, 7, 0, true);
-            dialog.show();
-        });
+    /** Ouvre un TimePickerDialog et affiche l'heure choisie dans le TextView donné. */
+    private void ouvrirTimePicker(TextView cible, String prefixe, int heureDefaut) {
+        new TimePickerDialog(this, (view, hourOfDay, minute) -> {
+            String heure = String.format(Locale.getDefault(), "%s : %02d:%02d", prefixe, hourOfDay, minute);
+            cible.setText(heure);
+        }, heureDefaut, 0, true).show();
     }
 
+    /** Affiche une boîte de dialogue AlertDialog pour confirmer la limite. */
     private void confirmerEnregistrement() {
         boolean isStrict = radioStrict.isChecked();
         boolean estDepassee = appUsageTime >= limiteEnMinutes;
+        String message = getString(R.string.dialog_save_message, limiteEnMinutes, appName);
 
-        String avertissement = "";
         if (isStrict && estDepassee) {
-            avertissement = "\n\n⚠️ ATTENTION : Vous avez déjà consommé " + appUsageTime + " min. "
-                    + appName + " sera IMMÉDIATEMENT BLOQUÉE en mode strict !";
+            message += "\n\n⚠️ ATTENTION : Limite déjà dépassée (" + appUsageTime + " min). "
+                    + appName + " sera bloquée en mode strict !";
         }
-
-        String message = getString(R.string.dialog_save_message, limiteEnMinutes, appName) + avertissement;
 
         new AlertDialog.Builder(this)
                 .setTitle(getString(R.string.dialog_save_title))
                 .setMessage(message)
                 .setIcon(isStrict && estDepassee ? R.drawable.ic_lock_red : R.drawable.ic_lock)
-                .setPositiveButton(getString(R.string.dialog_confirm), (dialog, which) -> {
-                    Intent resultIntent = new Intent();
-                    resultIntent.putExtra("appName", appName);
-                    resultIntent.putExtra("packageName", packageName);
-                    resultIntent.putExtra("newLimit", limiteEnMinutes);
-                    resultIntent.putExtra("isStrict", isStrict);
-                    resultIntent.putExtra("successMessage", getString(R.string.toast_limit_saved, appName));
-                    setResult(RESULT_OK, resultIntent);
-
-                    // Sauvegarder également directement dans SharedPreferences
-                    if (packageName != null && !packageName.isEmpty()) {
-                        SharedPreferencesHelper.saveAppLimit(this, packageName, limiteEnMinutes, isStrict, (isStrict && estDepassee));
-                    }
-
-                    Toast.makeText(this, getString(R.string.toast_limit_saved, appName), Toast.LENGTH_SHORT).show();
-                    finish();
-                })
+                .setPositiveButton(getString(R.string.dialog_confirm), (dialog, which) -> enregistrerEtFermer(isStrict, estDepassee))
                 .setNegativeButton(getString(R.string.dialog_no), null)
                 .show();
     }
 
-    @Override
-    protected void onPause() {
-        super.onPause();
-        Log.d(TAG, "onPause() exécuté.");
+    /** Renvoie la nouvelle limite à l'activité précédente et ferme l'écran. */
+    private void enregistrerEtFermer(boolean isStrict, boolean estDepassee) {
+        Intent resultIntent = new Intent();
+        resultIntent.putExtra("appName", appName);
+        resultIntent.putExtra("packageName", packageName);
+        resultIntent.putExtra("newLimit", limiteEnMinutes);
+        resultIntent.putExtra("isStrict", isStrict);
+        resultIntent.putExtra("notifications", chkNotifications.isChecked());
+        resultIntent.putExtra("successMessage", getString(R.string.toast_limit_saved, appName));
+        setResult(RESULT_OK, resultIntent);
+
+        if (packageName != null && !packageName.isEmpty()) {
+            SharedPreferencesHelper.saveAppLimit(this, packageName, limiteEnMinutes, isStrict, (isStrict && estDepassee));
+        }
+
+        Toast.makeText(this, getString(R.string.toast_limit_saved, appName), Toast.LENGTH_SHORT).show();
+        finish();
     }
 
-    @Override
-    protected void onResume() {
-        super.onResume();
-        Log.d(TAG, "onResume() exécuté.");
-    }
+    // ===== Cycle de vie de l'activité (démonstration Logcat pour le TP) =====
+    @Override protected void onStart()   { super.onStart();   Log.d(TAG, "onStart()"); }
+    @Override protected void onResume()  { super.onResume();  Log.d(TAG, "onResume()"); }
+    @Override protected void onPause()   { super.onPause();   Log.d(TAG, "onPause()"); }
+    @Override protected void onStop()    { super.onStop();    Log.d(TAG, "onStop()"); }
+    @Override protected void onDestroy() { super.onDestroy(); Log.d(TAG, "onDestroy()"); }
 }
