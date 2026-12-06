@@ -73,8 +73,8 @@
                         <ImageView
                             android:layout_width="24dp"
                             android:layout_height="24dp"
-                            android:src="@drawable/ic_clock"
-                            android:contentDescription="@string/card_today_screentime" />
+                            android:contentDescription="@string/card_today_screentime"
+                            android:src="@drawable/ic_clock" />
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -140,15 +140,15 @@
                         <ImageView
                             android:layout_width="24dp"
                             android:layout_height="24dp"
-                            android:src="@drawable/ic_trending"
-                            android:contentDescription="@string/top_apps_title" />
+                            android:contentDescription="@string/top_apps_title"
+                            android:src="@drawable/ic_trending" />
 
                         <TextView
+                            style="@style/FocusGuardSectionTitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="10dp"
-                            android:text="@string/top_apps_title"
-                            style="@style/FocusGuardSectionTitle" />
+                            android:text="@string/top_apps_title" />
                     </LinearLayout>
 
                     <!-- Top 3 applications (données statiques fictives du TP) -->
