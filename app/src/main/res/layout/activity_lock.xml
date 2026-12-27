@@ -136,17 +136,6 @@
         android:textSize="14sp"
         android:textStyle="bold" />
 
-    <!-- Bouton secondaire : Ajuster la limite dans FocusGuard -->
-    <Button
-        android:id="@+id/btnOpenFocusGuard"
-        android:layout_width="match_parent"
-        android:layout_height="44dp"
-        android:layout_marginTop="6dp"
-        android:background="?android:attr/selectableItemBackground"
-        android:text="Ajuster la limite dans FocusGuard"
-        android:textAllCaps="false"
-        android:textColor="@color/text_muted"
-        android:textSize="13sp" />
 
     <View
         android:layout_width="0dp"

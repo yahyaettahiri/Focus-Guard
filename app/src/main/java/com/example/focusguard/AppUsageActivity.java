@@ -132,14 +132,20 @@ public class AppUsageActivity extends AppCompatActivity {
             for (AppItem app : toutesLesApps) {
                 if (app.getPackageName() != null && !app.getPackageName().isEmpty()) {
                     int realMinutes = UsageStatsHelper.getRealUsageMinutes(this, app.getPackageName());
-                    if (realMinutes > 0) {
+                    if (realMinutes >= 0) {
                         app.setUsageMinutes(realMinutes);
                     }
                 }
-                // Vérifier si le blocage sauvegardé dans SharedPreferences est actif
-                if (SharedPreferencesHelper.isAppBlocked(this, app.getPackageName())) {
+                // Vérifier si le blocage sauvegardé dans SQLite est actif
+                DatabaseHelper dbHelper = new DatabaseHelper(this);
+                int savedLimit = dbHelper.getAppLimit(app.getPackageName());
+                if (savedLimit > 0) {
+                    app.setLimitMinutes(savedLimit);
+                }
+                if (dbHelper.isAppBlocked(app.getPackageName())) {
                     app.setBlocked(true);
                 }
+                dbHelper.close();
             }
             if (adapter != null) {
                 adapter.notifyDataSetChanged();
@@ -262,9 +268,11 @@ public class AppUsageActivity extends AppCompatActivity {
                         boolean estBloquee = (isStrict && app.getUsageMinutes() >= newLimit);
                         app.setBlocked(estBloquee);
 
-                        // Enregistrer dans SharedPreferences pour le service de blocage en tâche de fond !
+                        // Enregistrer dans SQLite pour le service de blocage en tâche de fond !
                         if (packageName != null) {
-                            SharedPreferencesHelper.saveAppLimit(this, packageName, newLimit, isStrict, estBloquee);
+                            DatabaseHelper dbHelper = new DatabaseHelper(this);
+                            dbHelper.saveAppLimit(appName, packageName, newLimit, isStrict, estBloquee);
+                            dbHelper.close();
                         }
 
                         if (estBloquee) {

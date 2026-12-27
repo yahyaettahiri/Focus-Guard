@@ -26,11 +26,16 @@ public class AppBlockerService extends AccessibilityService {
             // Ne pas intercepter FocusGuard lui-même
             if (packageName.equals(getPackageName())) return;
 
-            int limitMinutes = SharedPreferencesHelper.getAppLimit(this, packageName);
-            if (limitMinutes <= 0) return;
+            DatabaseHelper dbHelper = new DatabaseHelper(this);
+            int limitMinutes = dbHelper.getAppLimit(packageName);
+            if (limitMinutes <= 0) {
+                dbHelper.close();
+                return;
+            }
 
-            boolean isStrict = SharedPreferencesHelper.isAppStrict(this, packageName);
-            boolean isBlocked = SharedPreferencesHelper.isAppBlocked(this, packageName);
+            boolean isStrict = dbHelper.isAppStrict(packageName);
+            boolean isBlocked = dbHelper.isAppBlocked(packageName);
+            dbHelper.close();
 
             // Vérifier le vrai temps d'utilisation
             int realUsage = UsageStatsHelper.getRealUsageMinutes(this, packageName);
@@ -54,7 +59,9 @@ public class AppBlockerService extends AccessibilityService {
                 Intent lockIntent = new Intent(this, LockActivity.class);
                 lockIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 lockIntent.putExtra("blockedPackage", packageName);
-                lockIntent.putExtra("blockedName", packageName.contains("youtube") ? "YouTube" : packageName);
+                String blockedName = packageName.contains("youtube") ? "YouTube"
+                        : (packageName.contains("chrome") ? "Chrome" : packageName);
+                lockIntent.putExtra("blockedName", blockedName);
                 lockIntent.putExtra("isStrict", isStrict);
                 startActivity(lockIntent);
             }

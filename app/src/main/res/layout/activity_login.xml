@@ -150,6 +150,19 @@
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
+                <!-- Bouton Inscription -->
+                <Button
+                    android:id="@+id/btnRegister"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/button_height"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_button_secondary"
+                    android:text="Créer un compte"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_white"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
                 <!-- Note discrète pour le testeur / professeur -->
                 <TextView
                     android:layout_width="wrap_content"

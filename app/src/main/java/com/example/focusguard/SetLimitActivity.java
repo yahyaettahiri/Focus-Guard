@@ -138,7 +138,9 @@ public class SetLimitActivity extends AppCompatActivity {
         setResult(RESULT_OK, resultIntent);
 
         if (packageName != null && !packageName.isEmpty()) {
-            SharedPreferencesHelper.saveAppLimit(this, packageName, limiteEnMinutes, isStrict, (isStrict && estDepassee));
+            DatabaseHelper dbHelper = new DatabaseHelper(this);
+            dbHelper.saveAppLimit(appName, packageName, limiteEnMinutes, isStrict, (isStrict && estDepassee));
+            dbHelper.close();
         }
 
         Toast.makeText(this, getString(R.string.toast_limit_saved, appName), Toast.LENGTH_SHORT).show();

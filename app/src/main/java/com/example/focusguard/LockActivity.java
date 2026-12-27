@@ -26,7 +26,6 @@ public class LockActivity extends AppCompatActivity {
 
     private Button btnExitToHome;
     private Button btnContinueAnyway;
-    private Button btnOpenFocusGuard;
 
     private CountDownTimer countDownTimer;
     private String appName = "YouTube";
@@ -45,7 +44,6 @@ public class LockActivity extends AppCompatActivity {
 
         btnExitToHome = findViewById(R.id.btnExitToHome);
         btnContinueAnyway = findViewById(R.id.btnContinueAnyway);
-        btnOpenFocusGuard = findViewById(R.id.btnOpenFocusGuard);
 
         // Nom de l'app
         String nomRecu = getIntent().getStringExtra("blockedName");
@@ -92,15 +90,6 @@ public class LockActivity extends AppCompatActivity {
 
         // Clic sur Quitter / Faire une pause
         btnExitToHome.setOnClickListener(v -> sortirVersAccueil());
-
-        // Clic sur Ajuster la limite
-        btnOpenFocusGuard.setOnClickListener(v -> {
-            arreterCompteARebours();
-            Intent intent = new Intent(LockActivity.this, MainActivity.class);
-            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
-            startActivity(intent);
-            finish();
-        });
     }
 
     private void lancerCompteARebours() {

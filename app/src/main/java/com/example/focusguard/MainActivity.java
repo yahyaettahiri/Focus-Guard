@@ -12,6 +12,7 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.widget.Button;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -35,7 +36,8 @@ public class MainActivity extends AppCompatActivity {
     private static final int REQUEST_CODE_APPS = 101;
 
     // Déclaration des vues
-    private TextView tvGreeting;
+    private TextView tvGreeting, tvScreenTime, tvTopApp1, tvTopApp2, tvTopApp3;
+    private ProgressBar progressGoal;
     private Button btnViewApps;
 
     @Override
@@ -49,6 +51,11 @@ public class MainActivity extends AppCompatActivity {
 
         // 2. Liaison des composants graphiques
         tvGreeting = findViewById(R.id.tvGreeting);
+        tvScreenTime = findViewById(R.id.tvScreenTime);
+        progressGoal = findViewById(R.id.progressGoal);
+        tvTopApp1 = findViewById(R.id.tvTopApp1);
+        tvTopApp2 = findViewById(R.id.tvTopApp2);
+        tvTopApp3 = findViewById(R.id.tvTopApp3);
         btnViewApps = findViewById(R.id.btnViewApps);
 
         // 3. Récupérer l'identifiant envoyé par LoginActivity via Intent
@@ -64,6 +71,28 @@ public class MainActivity extends AppCompatActivity {
             intent.putExtra("userCategory", "Aujourd'hui");
             startActivityForResult(intent, REQUEST_CODE_APPS);
         });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        actualiserDashboardDynamique();
+    }
+
+    private void actualiserDashboardDynamique() {
+        UsageStatsHelper.DashboardStats stats = UsageStatsHelper.getRealDashboardStats(this);
+        tvScreenTime.setText(stats.getFormattedTotalTime());
+        progressGoal.setProgress(Math.min(100, (stats.totalMinutes * 100) / 240));
+
+        TextView[] topViews = {tvTopApp1, tvTopApp2, tvTopApp3};
+        for (int i = 0; i < topViews.length; i++) {
+            if (i < stats.topApps.size()) {
+                UsageStatsHelper.AppUsageStat app = stats.topApps.get(i);
+                topViews[i].setText((i + 1) + ". " + app.name + " — " + app.getFormattedTime());
+            } else {
+                topViews[i].setText((i + 1) + ". —");
+            }
+        }
     }
 
     // ============================================================

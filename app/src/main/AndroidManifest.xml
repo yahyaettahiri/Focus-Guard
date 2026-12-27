@@ -29,6 +29,9 @@
             </intent-filter>
         </activity>
 
+        <!-- Activité 1b : Écran d'inscription -->
+        <activity android:name=".RegisterActivity" android:exported="false" />
+
         <!-- Activité 2 : Tableau de bord principal -->
         <activity android:name=".MainActivity" android:exported="false" />
 

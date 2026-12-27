@@ -35,7 +35,8 @@ public class LoginActivity extends AppCompatActivity {
 
     private TextInputLayout tilUsername, tilPassword;
     private TextInputEditText etUsername, etPassword;
-    private Button btnLogin;
+    private Button btnLogin, btnRegister;
+    private DatabaseHelper dbHelper;
 
     private final HashMap<String, String> comptesTest = new HashMap<>();
 
@@ -53,9 +54,16 @@ public class LoginActivity extends AppCompatActivity {
         etUsername = findViewById(R.id.etUsername);
         etPassword = findViewById(R.id.etPassword);
         btnLogin = findViewById(R.id.btnLogin);
+        btnRegister = findViewById(R.id.btnRegister);
+        dbHelper = new DatabaseHelper(this);
 
         // 1. Connexion au clic sur le bouton « Se connecter »
         btnLogin.setOnClickListener(v -> validerEtConnecter());
+
+        // 1b. Ouvrir l'écran d'inscription (RegisterActivity)
+        btnRegister.setOnClickListener(v -> {
+            startActivity(new Intent(LoginActivity.this, RegisterActivity.class));
+        });
 
         // 2. Connexion directe avec la touche « Entrée » du clavier
         etPassword.setOnEditorActionListener((v, actionId, event) -> {
@@ -89,12 +97,15 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-        if (comptesTest.containsKey(username.toLowerCase())) {
-            String passAttendu = comptesTest.get(username.toLowerCase());
-            if (!password.equals(passAttendu)) {
-                tilPassword.setError(getString(R.string.error_invalid_credentials));
-                return;
-            }
+        String userKey = username.toLowerCase();
+        boolean compteValide = dbHelper.checkUser(userKey, password);
+        if (!compteValide && comptesTest.containsKey(userKey)) {
+            compteValide = password.equals(comptesTest.get(userKey));
+        }
+
+        if (!compteValide) {
+            tilPassword.setError(getString(R.string.error_invalid_credentials));
+            return;
         }
 
         Toast.makeText(this, getString(R.string.login_welcome_back), Toast.LENGTH_SHORT).show();
@@ -103,5 +114,37 @@ public class LoginActivity extends AppCompatActivity {
         intent.putExtra("username", username);
         startActivity(intent);
         finish();
+    }
+
+    private void inscrireUtilisateur() {
+        String username = etUsername.getText() != null ? etUsername.getText().toString().trim() : "";
+        String password = etPassword.getText() != null ? etPassword.getText().toString().trim() : "";
+
+        tilUsername.setError(null);
+        tilPassword.setError(null);
+
+        if (username.isEmpty()) {
+            tilUsername.setError(getString(R.string.error_empty_username));
+            etUsername.requestFocus();
+            return;
+        }
+        if (password.isEmpty()) {
+            tilPassword.setError(getString(R.string.error_empty_password));
+            etPassword.requestFocus();
+            return;
+        }
+
+        long id = dbHelper.registerUser(username.toLowerCase(), password);
+        if (id != -1) {
+            Toast.makeText(this, "Compte créé et enregistré dans SQLite !", Toast.LENGTH_SHORT).show();
+        } else {
+            tilUsername.setError("Ce nom d'utilisateur existe déjà");
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (dbHelper != null) dbHelper.close();
+        super.onDestroy();
     }
 }
